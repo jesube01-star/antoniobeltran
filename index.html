@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda de Aparatos Electrónicos</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="Antonio/Css/estilos.css">
+
+    <!-- VUE 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+    <header>
+        🔌 Tienda de Aparatos Electrónicos
+    </header>
+
+    <main class="contenedor">
+
+        <!-- TABLA -->
+        <section class="tabla">
+            <h2>Carrito de Compras</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cantidad</th>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Importe</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr v-for="(playera, index) in playeras" :key="index">
+                        <td>
+                            <button @click="playera.cantidad--" :disabled="playera.cantidad === 1">-</button>
+                            {{ playera.cantidad }}
+                            <button @click="playera.cantidad++">+</button>
+                        </td>
+
+                        <td>{{ playera.equipo }}</td>
+                        <td>$ {{ playera.precio }}</td>
+                        <td>$ {{ playera.cantidad * playera.precio }}</td>
+
+                        <td>
+                            <button class="btn-eliminar" @click="eliminar(index)">🗑</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="totales">
+                <p>Artículos: {{ totalCantidad }}</p>
+                <p>Subtotal: ${{ subtotal }}</p>
+                <p>IVA (16%): ${{ iva }}</p>
+                <p class="total">Total: ${{ total }}</p>
+            </div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="formulario">
+            <h2>Agregar Producto</h2>
+
+            <label>Producto</label>
+            <input type="text" v-model="nuevaPlayera.equipo" placeholder="Ej. Laptop, Celular">
+
+            <label>Cantidad</label>
+            <input type="number" v-model.number="nuevaPlayera.cantidad" min="1">
+
+            <label>Precio</label>
+            <input type="number" v-model.number="nuevaPlayera.precio" min="0">
+
+            <button @click="agregarPlayera">Agregar</button>
+        </section>
+
+    </main>
+</div>
+
+<!-- JS -->
+<script src="Antonio/Js/Script.js"></script>
+<script src="Antonio/Js/vue.js"></script>
+
+</body>
+</html>
+

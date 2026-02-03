@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    padding: 20px;
+}
+
+header {
+    background: #1e40af;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 24px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contenedor {
+    display: flex;
+    gap: 20px;
+}
+
+/* TABLA */
+.tabla {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 70%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-eliminar {
+    background: #dc2626;
+    color: white;
+}
+
+.totales {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+/* FORMULARIO */
+.formulario {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 30%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.formulario label {
+    display: block;
+    margin-top: 10px;
+}
+
+.formulario input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.formulario button {
+    margin-top: 15px;
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 10px;
+}
+
+
